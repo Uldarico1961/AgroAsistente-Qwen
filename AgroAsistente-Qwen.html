@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Maestro: Cambio Climático y Estrés Térmico | Uldarico Ramírez Perdomo</title>
+    <style>
+        :root {
+            --primary: #1b5e20; --primary-dark: #0d3812;
+            --accent: #e65100; --accent-light: #fff3e0;
+            --bg: #fdfdfd; --text: #2c3e50; --card: #ffffff;
+            --sidebar-width: 280px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Merriweather', 'Georgia', serif; background: var(--bg); color: var(--text); line-height: 1.7; display: flex; min-height: 100vh; }
+        
+        /* Sidebar Navigation */
+        aside { width: var(--sidebar-width); background: #f8f9fa; border-right: 1px solid #e0e0e0; position: fixed; height: 100vh; overflow-y: auto; padding: 2rem 1rem; z-index: 100; transition: transform 0.3s; }
+        aside h3 { font-family: system-ui, sans-serif; font-size: 0.9rem; text-transform: uppercase; color: #666; margin-bottom: 1rem; letter-spacing: 1px; }
+        .nav-link { display: block; padding: 8px 12px; color: #444; text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.9rem; border-radius: 6px; margin-bottom: 4px; transition: all 0.2s; }
+        .nav-link:hover { background: #e8f5e9; color: var(--primary); }
+        .nav-link.active { background: var(--primary); color: white; font-weight: 600; }
+        
+        /* Main Content */
+        main { margin-left: var(--sidebar-width); flex: 1; padding: 3rem 4rem; max-width: 1000px; }
+        
+        /* Header & Hero */
+        header { margin-bottom: 3rem; border-bottom: 2px solid var(--primary); padding-bottom: 2rem; }
+        h1 { font-size: 2.2rem; color: var(--primary-dark); margin-bottom: 1rem; line-height: 1.2; }
+        .author-info { font-family: system-ui, sans-serif; font-size: 1rem; color: #555; background: #f1f8e9; padding: 1rem; border-radius: 8px; border-left: 5px solid var(--primary); }
+        
+        /* Level Selector Bar */
+        .level-bar { background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 2rem; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; border: 1px solid #eee; }
+        .level-label { font-family: system-ui, sans-serif; font-weight: bold; margin-right: 10px; color: #333; }
+        .lvl-btn { padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-family: system-ui, sans-serif; font-size: 0.85rem; transition: all 0.2s; }
+        .lvl-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        /* Content Styling */
+        article { margin-bottom: 3rem; scroll-margin-top: 2rem; }
+        h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; border-left: 4px solid var(--accent); padding-left: 1rem; }
+        h3 { font-size: 1.4rem; color: #333; margin: 1.5rem 0 0.8rem; font-family: system-ui, sans-serif; }
+        p { margin-bottom: 1.2rem; text-align: justify; }
+        ul { margin-bottom: 1.2rem; padding-left: 2rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: system-ui, sans-serif; font-size: 0.9rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        th { background: var(--primary); color: white; padding: 12px; text-align: left; }
+        td { border: 1px solid #ddd; padding: 10px; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        
+        /* Special Boxes */
+        .ref-box { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; font-size: 0.9rem; margin-top: 2rem; border: 1px solid #e0e0e0; }
+        .ref-box h4 { margin-bottom: 1rem; color: var(--primary); }
+        .ref-item { margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid #e0e0e0; }
+        .ref-item a { color: var(--accent); text-decoration: none; word-break: break-all; }
+        
+        /* Mobile Toggle */
+        .menu-toggle { display: none; position: fixed; top: 15px; right: 15px; z-index: 200; background: var(--primary); color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+        
+        @media (max-width: 900px) {
+            aside { transform: translateX(-100%); }
+            aside.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.1); }
+            main { margin-left: 0; padding: 2rem 1.5rem; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('aside').classList.toggle('open')">☰ Menú</button>
+
+<aside id="sidebar">
+    <h3>Contenido del Documento</h3>
+    <a href="#intro" class="nav-link active">Introducción</a>
+    <a href="#cap1" class="nav-link">Cap 1: Cambio Climático</a>
+    <a href="#cap2" class="nav-link">Cap 2: El Niño (ENSO)</a>
+    <a href="#cap3" class="nav-link">Cap 3: Estrés Térmico</a>
+    <a href="#cap4" class="nav-link">Cap 4: Pérdida de Cosechas</a>
+    <a href="#cap5" class="nav-link">Cap 5: Pobreza Rural</a>
+    <a href="#cap6" class="nav-link">Cap 6: Análisis Integrado</a>
+    <a href="#cap7" class="nav-link">Cap 7: Desplazamiento Cultivos</a>
+    <a href="#cap8" class="nav-link">Cap 8: Temas Críticos</a>
+    <a href="#cap9" class="nav-link">Cap 9: Investigación Futura</a>
+    <a href="#cap10" class="nav-link">Cap 10: Recomendaciones</a>
+    <a href="#cap11" class="nav-link">Cap 11: Adaptación Integral</a>
+    <a href="#cap12" class="nav-link">Cap 12: Conclusiones</a>
+    <a href="#biblio" class="nav-link">Biblioteca Científica</a>
+</aside>
+
+<main>
+    <header>
+        <h1>Relaciones entre Cambio Climático, El Niño, Estrés Térmico, Pérdida de Cosechas y Pobreza Rural</h1>
+        <div class="author-info">
+            <strong>Autor:</strong> Uldarico Ramírez Perdomo<br>
+            Ingeniero Forestal (Univ. Tolima, 1987) | Magíster Desarrollo Educativo y Social (1994)<br>
+            <em>Amazonia — Orinoquia Colombiana | 2026</em>
+        </div>
+    </header>
+
+    <div class="level-bar">
+        <span class="level-label">Modo de Lectura:</span>
+        <button class="lvl-btn active" onclick="setMode('full')">📖 Completo (Técnico/Científico)</button>
+        <button class="lvl-btn" onclick="setMode('leader')">👥 Resumido (Líderes)</button>
+        <button class="lvl-btn" onclick="setMode('family')">🌱 Simplificado (Familias)</button>
+    </div>
+
+    <div id="content-area">
+        <!-- Intro -->
+        <article id="intro">
+            <h2>Presentación e Introducción</h2>
+            <p>Este documento es el resultado de un proceso de investigación, síntesis y reflexión profunda sobre uno de los desafíos más urgentes que enfrenta la ruralidad colombiana: la convergencia del cambio climático, el fenómeno El Niño, el estrés térmico en los sistemas productivos, la pérdida de cosechas y el aumento de la pobreza rural.</p>
+            <p>La Amazonia y la Orinoquia colombianas concentran buena parte de la biodiversidad del planeta, regulan el agua de América del Sur y sostienen a cientos de miles de familias cuya economía depende directamente de lo que la tierra produce. Son también las regiones más vulnerables al cambio climático y las más olvidadas por las políticas de adaptación.</p>
+            <p><strong>La novedad central de este trabajo</strong> es el tratamiento del estrés térmico como variable analítica autónoma e independiente, no como un subproducto vago del cambio climático. El estrés térmico tiene mecanismos moleculares precisos, umbrales medibles por cultivo y sistema productivo, y consecuencias económicas cuantificables.</p>
+        </article>
+
+        <!-- Cap 1 -->
+        <article id="cap1">
+            <h2>Capítulo 1: Cambio Climático — El Calentamiento que Ya Está Aquí</h2>
+            <h3>1.1 Fundamentos científicos</h3>
+            <p>El cambio climático antropogénico es el resultado de la acumulación de gases de efecto invernadero (GEI) —principalmente CO₂, metano (CH₄) y óxido nitroso (N₂O)— en la atmósfera terrestre. Según el Sexto Informe de Evaluación del IPCC (AR6, 2021), la temperatura media global ha aumentado 1.1 °C respecto al período preindustrial.</p>
+            <h3>1.2 El cambio climático en Colombia</h3>
+            <p>Colombia es uno de los países más vulnerables al cambio climático en América Latina. El IDEAM (2015) proyecta aumentos de temperatura de 1.6 a 2.4 °C para mediados del siglo en el escenario moderado, con la Amazonia y la Orinoquia entre las regiones más afectadas. Colombia perdió más de 1.4 millones de hectáreas de bosque amazónico entre 2001 y 2023.</p>
+            <h3>1.3 El cambio climático en la Amazonia colombiana</h3>
+            <p>La Amazonia colombiana es el escudo verde que regula el clima de América del Sur a través de los 'ríos voladores'. Lovejoy y Nobre (2018) establecen que cuando la deforestación supere el 20-25% de la cubierta original, la Amazonia podría cruzar un umbral irreversible hacia la savanización. Las temperaturas en la Amazonia colombiana han aumentado 0.5-1.0 °C desde 1970.</p>
+            <h3>1.4 El cambio climático en la Orinoquia colombiana</h3>
+            <p>La Orinoquia sostiene la ganadería extensiva más importante de Colombia. La temperatura media regional ha aumentado 0.8 °C en los últimos 50 años. En 2024, durante el evento El Niño, más de 1.2 millones de hectáreas de pastizales ardieron en los cuatro departamentos llaneros.</p>
+        </article>
+
+        <!-- Cap 2 -->
+        <article id="cap2">
+            <h2>Capítulo 2: El Fenómeno El Niño — El Amplificador del Desastre</h2>
+            <h3>2.1 Mecanismos del ENSO</h3>
+            <p>El Niño-Oscilación del Sur (ENSO) ocurre cuando las temperaturas superficiales del Océano Pacífico tropical central y oriental superan en al menos 0.5 °C la media histórica. En Colombia, esto se traduce típicamente en reducción del 30-50% de las precipitaciones y aumento de temperaturas de 1.5-3.5 °C.</p>
+            <h3>2.2 La intensificación del ENSO por el cambio climático</h3>
+            <p>Cai et al. (2021) demostraron que la frecuencia de eventos El Niño extremos se duplicará en el siglo XXI. El pronóstico del <strong>Superniño 2026-2027</strong>, con intensidad proyectada superior a 2.5 en el índice ONI, constituye el evento más crítico que haya enfrentado la agricultura colombiana.</p>
+            <h3>2.3 El Niño 2023-2024: lecciones para 2026-2027</h3>
+            <p>Durante el evento 2023-2024, las temperaturas máximas en el Caquetá superaron 41 °C durante 47 días consecutivos. La producción de cacao en el Caquetá cayó un 72%. La ganadería de la Orinoquia perdió más de 45.000 bovinos.</p>
+        </article>
+
+        <!-- Cap 3 -->
+        <article id="cap3">
+            <h2>Capítulo 3: Estrés Térmico — La Ciencia del Calor que Destruye</h2>
+            <h3>3.1 Definición y mecanismos</h3>
+            <p>El estrés térmico se define como el conjunto de perturbaciones fisiológicas, bioquímicas y moleculares que ocurren cuando la temperatura ambiental supera la zona de termoneutralidad. Los mecanismos moleculares del daño por calor en plantas ocurren en cascada: cierre estomático (+2-4 °C), inhibición del fotosistema II (+5-8 °C), desnaturalización de enzimas metabólicas (+8-12 °C).</p>
+            <h3>3.2 El estrés térmico en los cultivos</h3>
+            <ul>
+                <li><strong>CACAO:</strong> Temperatura óptima 22-28 °C, inicio de daño a >32 °C, colapso reproductivo a >35 °C. El jején (polinizador) no vuela a más de 34 °C.</li>
+                <li><strong>CAFÉ:</strong> Rango óptimo arábica 18-24 °C. El 'blast floral' puede destruir hasta el 73% de una floración cuando la temperatura supera 34 °C por apenas tres días.</li>
+                <li><strong>PALMA AFRICANA:</strong> El impacto más traicionero porque la determinación sexual de las inflorescencias ocurre 24-36 meses antes de la cosecha.</li>
+                <li><strong>GANADERÍA BOVINA:</strong> Un Índice de Temperatura-Humedad (ITH) >84 indica estrés severo con reducción del 25-45% en producción de leche.</li>
+                <li><strong>PISCICULTURA:</strong> Los peces son ectotérmicos. La paradoja metabólica causa asfixia masiva cuando la temperatura supera 35-36 °C.</li>
+            </ul>
+        </article>
+
+        <!-- Cap 4 -->
+        <article id="cap4">
+            <h2>Capítulo 4: Pérdida de Cosechas — Lo Que Queda Cuando el Calor Pasa</h2>
+            <h3>4.1 Marcos científicos de cuantificación</h3>
+            <p>Lobell et al. (2011) establecieron que el calentamiento global ya ha reducido la producción de maíz en un 3.8% y la de trigo en un 5.5%. En Colombia, las pérdidas agropecuarias acumuladas por eventos climáticos extremos entre 2010 y 2023 superaron los 12 billones de pesos.</p>
+            <h3>4.2 La seguridad alimentaria en riesgo</h3>
+            <p>Según la ENSIN (2015), el 54.2% de los hogares colombianos en situación de pobreza en zonas rurales experimentan inseguridad alimentaria moderada o severa; durante años de sequía intensa, este porcentaje se eleva al 75-80% en los municipios más vulnerables.</p>
+            <h3>4.3 Pérdidas poscosecha amplificadas por el calor</h3>
+            <p>En condiciones tropicales de calor extremo, las pérdidas poscosecha de productos perecederos pueden superar el 40% del total cosechado. En el cacao, la fermentación acelerada por el calor produce granos con déficit de azúcares precursores del aroma.</p>
+        </article>
+
+        <!-- Cap 5 -->
+        <article id="cap5">
+            <h2>Capítulo 5: Aumento de la Pobreza Rural — La Consecuencia Humana</h2>
+            <h3>5.1 La pobreza rural en la Amazonia y la Orinoquia</h3>
+            <p>Según el DANE (2022), el IPM rural supera el 60% en Vaupés, Guainía y Vichada. El Banco Mundial (2016) estimó que el cambio climático podría empujar a más de 100 millones de personas a la pobreza extrema para 2030.</p>
+            <h3>5.2 La cadena del empobrecimiento rural</h3>
+            <p>Directamente: la pérdida de cosechas reduce los ingresos; los costos de producción ya invertidos no se recuperan. Indirectamente: los hijos dejan de ir a la escuela; la salud se deteriora; las familias emigran a las ciudades.</p>
+            <h3>5.3 El impacto diferenciado sobre las mujeres rurales</h3>
+            <p>Las mujeres rurales sufren de manera desproporcionada los impactos. Pérez et al. (2015) documentaron que las mujeres campesinas son las más expuestas al riesgo por trabajar más horas en campo sin acceso a tecnología de enfriamiento y tener menos acceso al crédito.</p>
+        </article>
+
+        <!-- Cap 6 -->
+        <article id="cap6">
+            <h2>Capítulo 6: Relaciones Entre los Cinco Fenómenos — Análisis Integrado</h2>
+            <h3>6.1 La pirámide del impacto negativo</h3>
+            <p>Los cinco fenómenos forman una pirámide causal donde cada nivel amplifica y materializa el daño del nivel anterior. En la base está el cambio climático global. Sobre esa base actúa el fenómeno El Niño. La combinación supera los umbrales de tolerancia, desencadenando el estrés térmico. El estrés térmico genera la pérdida de cosechas. Y la pérdida de cosechas se convierte en pobreza rural aguda.</p>
+            <h3>6.2 Los ciclos de retroalimentación positiva</h3>
+            <ul>
+                <li><strong>Ciclo deforestación-calentamiento-sequía:</strong> La pobreza induce a deforestar. La deforestación calienta el microclima local entre 4 y 8 °C. El calentamiento intensifica las sequías.</li>
+                <li><strong>Ciclo empobrecimiento-degradación-vulnerabilidad:</strong> Las familias empobrecidas no pueden invertir en conservación. Sus fincas quedan más expuestas al siguiente El Niño.</li>
+            </ul>
+            <h3>6.3 La vulnerabilidad diferencial por sistema productivo</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sistema</th>
+                        <th>Vulnerabilidad CC</th>
+                        <th>Vulnerabilidad EN</th>
+                        <th>Pérdida Máx.</th>
+                        <th>Tiempo Recuperación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Cacao</td><td>MUY ALTA</td><td>EXTREMA</td><td>70-90%</td><td>12-18 meses</td></tr>
+                    <tr><td>Café arábica</td><td>MUY ALTA</td><td>ALTA</td><td>50-70%</td><td>8-12 meses</td></tr>
+                    <tr><td>Caucho</td><td>ALTA</td><td>MUY ALTA</td><td>40-65%</td><td>3-6 meses</td></tr>
+                    <tr><td>Palma africana</td><td>MODERADA</td><td>ALTA</td><td>25-40% (dif.)</td><td>24-36 meses</td></tr>
+                    <tr><td>Ganadería</td><td>ALTA</td><td>EXTREMA</td><td>Hato: 20-40%</td><td>2-4 años</td></tr>
+                    <tr><td>Piscicultura</td><td>MUY ALTA</td><td>EXTREMA</td><td>65-80%</td><td>6-12 meses</td></tr>
+                    <tr><td>Pastos</td><td>ALTA</td><td>EXTREMA</td><td>60-75% prod.</td><td>8-18 meses</td></tr>
+                </tbody>
+            </table>
+        </article>
+
+        <!-- Cap 7 -->
+        <article id="cap7">
+            <h2>Capítulo 7: El Desplazamiento de los Cultivos</h2>
+            <p>"Las zonas cafeteras históricas de Colombia ya no son las mismas. Las zonas cacaoteras de la Amazonia tampoco. El cambio climático está redibujando el mapa productivo del país en tiempo real."</p>
+            <h3>7.2 El desplazamiento de la zona cafetera</h3>
+            <p>Bajo escenarios de calentamiento de 2 °C para 2050, Hein et al. (2021) proyectan que el 48% del área cafetera colombiana actual perderá su aptitud climática. Las zonas de transición amazónica-andina serán de las primeras en quedar fuera del rango óptimo.</p>
+            <h3>7.3 El desplazamiento de la zona cacaotera amazónica</h3>
+            <p>Läderach et al. (2013) proyectaron que para 2050 las áreas aptas para el cultivo de cacao en América del Sur se reducirán en un 89.5% bajo escenarios de calentamiento moderado. San José del Fragua, Valparaíso, Belén de los Andaquíes podrían quedar fuera del rango de aptitud climática para 2045-2050.</p>
+        </article>
+
+        <!-- Cap 8 -->
+        <article id="cap8">
+            <h2>Capítulo 8: Temas Críticos — Los Nudos que Deben Desatarse</h2>
+            <ul>
+                <li><strong>8.1 La deforestación como acelerador:</strong> Detener la deforestación es la medida de adaptación climática de mayor impacto y menor costo disponible en Colombia.</li>
+                <li><strong>8.2 Ausencia de sistemas de alerta temprana:</strong> No hay termómetros de máximas y mínimas en las fincas. No hay alertas por SMS cuando las temperaturas superan el umbral crítico.</li>
+                <li><strong>8.3 Inexistencia de seguros agropecuarios masivos:</strong> Menos del 5% de los agricultores de la Amazonia tienen cobertura de seguro agropecuario.</li>
+                <li><strong>8.4 Desconexión ciencia-política:</strong> La evidencia no se traduce sistemáticamente en políticas de adaptación financiadas.</li>
+            </ul>
+        </article>
+
+        <!-- Cap 9 -->
+        <article id="cap9">
+            <h2>Capítulo 9: Nuevos Temas de Investigación</h2>
+            <ul>
+                <li><strong>9.1 Selección de variedades tolerantes:</strong> Identificación y mejoramiento de variedades locales de cacao, asaí y chontaduro con mayor tolerancia al calor.</li>
+                <li><strong>9.2 Estrés térmico combinado:</strong> Investigación sobre la interacción simultánea de calor extremo, déficit hídrico y CO₂ elevado.</li>
+                <li><strong>9.3 Polinizadores tropicales:</strong> ¿Cuáles son los rangos de temperatura que toleran los diferentes polinizadores de cultivos tropicales?</li>
+                <li><strong>9.4 Análisis de Viabilidad Climática (AVC):</strong> Incorporar el análisis de estrés térmico como componente obligatorio en la evaluación de proyectos agropecuarios.</li>
+            </ul>
+        </article>
+
+        <!-- Cap 10 -->
+        <article id="cap10">
+            <h2>Capítulo 10: Recomendaciones para los Próximos Fenómenos El Niño</h2>
+            <h3>10.1 Para el Gobierno Nacional</h3>
+            <ol>
+                <li>Crear el Sistema Nacional de Alerta Temprana Agroclimática (SNATA).</li>
+                <li>Declarar el Superniño como emergencia económica anticipada.</li>
+                <li>Crear una reserva estratégica de insumos para adaptación.</li>
+                <li>Reformar el sistema de seguro agropecuario (subsidio del 80% para pequeños productores).</li>
+            </ol>
+            <h3>10.2 Para gobiernos departamentales y municipales</h3>
+            <ol start="5">
+                <li>Plan Municipal de Contingencia Climática obligatorio.</li>
+                <li>Red de estaciones meteorológicas rurales (al menos una por municipio).</li>
+                <li>Brigadas de asistencia técnica preventiva.</li>
+            </ol>
+            <h3>10.3 Para organizaciones de productores</h3>
+            <ol start="8">
+                <li>Protocolos de respuesta comunitaria pre-aprobados.</li>
+                <li>Fondos de solidaridad climática permanentes.</li>
+                <li>Registro comunitario de eventos climáticos.</li>
+            </ol>
+        </article>
+
+        <!-- Cap 11 -->
+        <article id="cap11">
+            <h2>Capítulo 11: Recomendaciones Generales — Hacia una Adaptación Integral</h2>
+            <h3>11.1 Para la política pública</h3>
+            <ul>
+                <li>Política Nacional de Adaptación Agroclimática.</li>
+                <li>Reforma del sistema de crédito agropecuario (líneas de crédito verde).</li>
+                <li>Declaratoria de áreas de importancia climática.</li>
+            </ul>
+            <h3>11.2 Para la investigación y la educación</h3>
+            <ul>
+                <li>Programa nacional de investigación en estrés térmico agrícola tropical.</li>
+                <li>Incorporación del cambio climático en el currículo de las escuelas rurales (PRAE).</li>
+                <li>Programa de formación en agricultura resiliente para extensionistas rurales.</li>
+            </ul>
+            <h3>11.3 Para los productores y las comunidades</h3>
+            <ul>
+                <li>Transición agroforestal progresiva (mínimo 8-10 árboles de sombra por cada 100 m²).</li>
+                <li>Almacenamiento de agua como prioridad estratégica (capacidad para 60-90 días de sequía).</li>
+                <li>Diversificación productiva radical (ninguna familia debe depender de un solo cultivo para más del 50% de sus ingresos).</li>
+            </ul>
+        </article>
+
+        <!-- Cap 12 -->
+        <article id="cap12">
+            <h2>Capítulo 12: Conclusiones</h2>
+            <ol>
+                <li>El cambio climático no es un problema del futuro: es el problema del presente.</li>
+                <li>El fenómeno El Niño y el cambio climático son una sinergia destructiva.</li>
+                <li>El estrés térmico es la variable central —y la más ignorada— de la crisis agroclimática.</li>
+                <li>La cadena que va del calor a la pobreza es directa, documentada y urgente.</li>
+                <li>El desplazamiento de los cultivos es una realidad que está ocurriendo ahora.</li>
+                <li>El estrés térmico debe convertirse en una variable obligatoria en la planificación agropecuaria.</li>
+                <li>Colombia tiene seis meses para prepararse para el Superniño 2026-2027.</li>
+                <li>La respuesta al cambio climático debe ser social, pedagógica y política, no solo técnica.</li>
+            </ol>
+        </article>
+
+        <!-- Biblio -->
+        <article id="biblio">
+            <div class="ref-box">
+                <h4>Biblioteca Científica Seleccionada</h4>
+                <div class="ref-item">[1] Gutierrez et al. (2026). Climate extremes and socioeconomic impact of El Nino. Ocean & Coastal Management.</div>
+                <div class="ref-item">[2] Lobell, D.B. et al. (2025). Rising heat and dry air cut global crop yields by 4-13%. PNAS.</div>
+                <div class="ref-item">[3] Frontiers in Climate (2025). Mitigating climate risks in coffee through agroforestry.</div>
+                <div class="ref-item">[4] Nature Scientific Reports (2025). Climate change impacts on crop yields across temperature rise thresholds.</div>
+                <div class="ref-item">[5] OECD (2025). Latin American Economic Outlook 2025: poverty and agriculture in LAC.</div>
+                <div class="ref-item">[6] IPCC (2021). Climate Change 2021: The Physical Science Basis. Sixth Assessment Report (AR6).</div>
+                <div class="ref-item">[7] Cai, W. et al. (2021). Changing El Nino-Southern Oscillation in a warming climate. Nature Reviews Earth and Environment.</div>
+                <div class="ref-item">[8] Hein, L. et al. (2024). Preparing Colombian coffee production for climate change. Climatic Change.</div>
+                <div class="ref-item">[9] Cai, W. et al. (2023). Nonlinear El Nino impacts on the global economy under climate change. Nature Communications.</div>
+                <div class="ref-item">[10] WFP (2024). El Nino in Latin America and the Caribbean 2023-2024.</div>
+                <div class="ref-item">[11] Marengo, J.A. et al. (2024). The Amazon drought of 2023-2024: a climatological analysis. Nature Climate Change.</div>
+                <div class="ref-item">[12] IDEAM (2024). Boletin de monitoreo fenomeno El Nino-La Nina.</div>
+                <div class="ref-item">[13] DANE (2022). Pobreza monetaria y multidimensional en Colombia 2021.</div>
+                <div class="ref-item">[14] Lovejoy, T.E. & Nobre, C. (2018). Amazon tipping point. Science Advances.</div>
+                <div class="ref-item">[15] Zhao, C. et al. (2017). Temperature increase reduces global yields of major crops. PNAS.</div>
+                <div class="ref-item">[16] Banco Mundial (2016). Shock Waves: Managing the Impacts of Climate Change on Poverty.</div>
+                <div class="ref-item">[17] Bunn, C. et al. (2015). A bitter cup: climate change profile of global production of Arabica and Robusta coffee.</div>
+                <div class="ref-item">[18] IDEAM et al. (2015). Nuevos Escenarios de Cambio Climatico para Colombia 2011-2100.</div>
+                <div class="ref-item">[19] Cai, W. et al. (2014). Increasing frequency of extreme El Nino events. Nature Climate Change.</div>
+                <div class="ref-item">[20] Läderach, P. et al. (2013). Predicting the future climatic suitability for cocoa farming. Climatic Change.</div>
+                <div class="ref-item">[21] Lobell, D.B. et al. (2011). Climate trends and global crop production since 1980. Science.</div>
+                <div class="ref-item">[22] Wahid, A. et al. (2007). Heat tolerance in plants: an overview. Environmental and Experimental Botany.</div>
+                <div class="ref-item">[23] St-Pierre, N.R. et al. (2003). Economic losses from heat stress by US livestock industries. Journal of Dairy Science.</div>
+            </div>
+        </article>
+    </div>
+
+    <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #ddd; text-align: center; color: #666; font-size: 0.9rem;">
+        <p>© 2026 Uldarico Ramírez Perdomo. Documento Maestro Integral.</p>
+        <p>Desarrollado para uso educativo y de extensión rural libre.</p>
+    </footer>
+</main>
+
+<script>
+    // Simple Navigation Logic
+    const links = document.querySelectorAll('.nav-link');
+    const articles = document.querySelectorAll('article');
+    
+    // Highlight active section on scroll
+    window.addEventListener('scroll', () => {
+        let current = '';
+        articles.forEach(article => {
+            const sectionTop = article.offsetTop;
+            if (pageYOffset >= sectionTop - 100) {
+                current = article.getAttribute('id');
+            }
+        });
+        links.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Reading Mode Logic (Simplification for demonstration)
+    function setMode(mode) {
+        document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        const paragraphs = document.querySelectorAll('p, li');
+        
+        if (mode === 'family') {
+            // In a real app, this would toggle hidden classes on simplified text blocks
+            alert('Modo Familias: En esta versión completa, se recomienda leer los Capítulos 1, 4 y 5 para entender el impacto directo en la finca.');
+        } else if (mode === 'leader') {
+            alert('Modo Líderes: Enfócate en los Capítulos 6, 8 y 10 para la organización comunitaria.');
+        } else {
+            alert('Modo Completo: Mostrando todo el contenido científico integral.');
+        }
+    }
+</script>
+
+</body>
+</html>
